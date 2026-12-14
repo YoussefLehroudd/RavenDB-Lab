@@ -10,3 +10,5 @@ node_modules/
 PASSWORD.TXT
 .vercel/
 test-results/
+*.tsbuildinfo
+__pycache__/

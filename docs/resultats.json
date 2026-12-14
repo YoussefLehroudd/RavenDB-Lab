@@ -27,7 +27,7 @@
         "stock": 3
       }
     ],
-    "elapsedMs": 245
+    "elapsedMs": 101
   },
   "filtre": {
     "rql": "from LabProducts where price <= $budget order by price as long select name, price, stock limit 20",
@@ -43,7 +43,7 @@
         "stock": 8
       }
     ],
-    "elapsedMs": 18
+    "elapsedMs": 17
   },
   "categories": {
     "rql": "from LabProducts group by category select key() as categorie, count() as produits limit 20",
@@ -57,7 +57,7 @@
         "produits": 2
       }
     ],
-    "elapsedMs": 67
+    "elapsedMs": 55
   },
   "transaction": {
     "avant": [
@@ -76,9 +76,15 @@
     "conflit": "écriture concurrente refusée"
   },
   "statistiques": {
+    "collections": {
+      "LabProducts": 4,
+      "LabTransfers": 0
+    },
     "documents": 4,
     "indexes": [
       "Auto/LabProducts/ByCountReducedBycategory",
+      "LabProducts/ValeurParCategorie",
+      "LabProducts/ParCategorie",
       "Auto/LabProducts/Byprice"
     ]
   }

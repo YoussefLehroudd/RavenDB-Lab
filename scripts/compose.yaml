@@ -1,0 +1,21 @@
+# Chaque service reste accessible uniquement depuis la machine de démonstration.
+services:
+  raven-a:
+    image: ravendb/ravendb:7.2.11-ubuntu-latest
+    hostname: raven-a
+    environment: &settings
+      RAVEN_Setup_Mode: None
+      RAVEN_License_Eula_Accepted: "true"
+      RAVEN_Security_UnsecuredAccessAllowed: PrivateNetwork
+      RAVEN_ServerUrl: http://0.0.0.0:8080
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["raven-a-data:/var/lib/ravendb/data"]
+  raven-b:
+    image: ravendb/ravendb:7.2.11-ubuntu-latest
+    hostname: raven-b
+    environment: *settings
+    ports: ["127.0.0.1:8082:8080"]
+    volumes: ["raven-b-data:/var/lib/ravendb/data"]
+volumes:
+  raven-a-data:
+  raven-b-data:

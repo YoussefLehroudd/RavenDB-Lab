@@ -1,0 +1,7 @@
+digraph architecture {
+ graph [rankdir=LR,bgcolor="white",pad=".2",nodesep=".28",ranksep=".28"];
+ node [shape=box,style="rounded,filled",color="#7961b4",fillcolor="#f2eefb",fontname="DejaVu Sans",fontsize=13];
+ edge [color="#716288",arrowsize=.7];
+ ui [label="Navigateur"]; api [label="Next.js\nRoute Node.js"]; db [label="RavenDB\nSession et transaction"]; voron [label="Voron\nJournal et données"]; idx [label="Index\nMise à jour asynchrone"];
+ ui->api;api->db;db->voron;db->idx;
+}
