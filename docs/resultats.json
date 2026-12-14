@@ -1,0 +1,85 @@
+{
+  "catalogue": {
+    "rql": "from LabProducts order by price as long select name, category, price, stock limit 20",
+    "rows": [
+      {
+        "name": "Carnet A5",
+        "category": "Papeterie",
+        "price": 35,
+        "stock": 12
+      },
+      {
+        "name": "Stylo plume",
+        "category": "Papeterie",
+        "price": 65,
+        "stock": 8
+      },
+      {
+        "name": "Lampe de bureau",
+        "category": "Bureau",
+        "price": 180,
+        "stock": 4
+      },
+      {
+        "name": "Support écran",
+        "category": "Bureau",
+        "price": 240,
+        "stock": 3
+      }
+    ],
+    "elapsedMs": 245
+  },
+  "filtre": {
+    "rql": "from LabProducts where price <= $budget order by price as long select name, price, stock limit 20",
+    "rows": [
+      {
+        "name": "Carnet A5",
+        "price": 35,
+        "stock": 12
+      },
+      {
+        "name": "Stylo plume",
+        "price": 65,
+        "stock": 8
+      }
+    ],
+    "elapsedMs": 18
+  },
+  "categories": {
+    "rql": "from LabProducts group by category select key() as categorie, count() as produits limit 20",
+    "rows": [
+      {
+        "categorie": "Papeterie",
+        "produits": 2
+      },
+      {
+        "categorie": "Bureau",
+        "produits": 2
+      }
+    ],
+    "elapsedMs": 67
+  },
+  "transaction": {
+    "avant": [
+      10,
+      0
+    ],
+    "apresTransfert": [
+      7,
+      3
+    ],
+    "apresConflit": [
+      7,
+      3
+    ],
+    "total": 10,
+    "conflit": "écriture concurrente refusée"
+  },
+  "statistiques": {
+    "documents": 4,
+    "indexes": [
+      "Auto/LabProducts/ByCountReducedBycategory",
+      "Auto/LabProducts/Byprice"
+    ]
+  }
+}
