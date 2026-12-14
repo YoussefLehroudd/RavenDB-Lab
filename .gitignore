@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.crt
+*.zip
+PASSWORD.TXT
+.vercel/
+test-results/
