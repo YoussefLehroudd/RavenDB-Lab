@@ -10,4 +10,4 @@
 |7|Licence, date|AGPLv3, commerciale, MIT client, origines et version stable vérifiée, rapport §7|
 |8|Points forts|Avantages et limites liés au catalogue et au stock, rapport §8|
 |9|À choisir pour|Cas commercial fictif et retour public de Rakuten Kobo, rapport §9|
-|10|Simulation|Installation, seed, RQL, index et ACID exécutés. Cluster multinœud bloqué par la licence locale. Modèle pédagogique et protocole de validation fournis.|
+|10|Simulation|Installation, seed, RQL, index et ACID exécutés. Distribution applicative vérifiée sur deux serveurs (docs/partitionnement.json). Cluster multinœud bloqué par la licence locale. Modèle pédagogique et protocole de validation fournis.|

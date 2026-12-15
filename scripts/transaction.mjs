@@ -18,6 +18,9 @@ export async function transaction(){
     const target=await stale.load(b);
     const live=open();live.advanced.useOptimisticConcurrency=true;
     (await live.load(a)).stock-=3;(await live.load(b)).stock+=3;
+    const observer=open();
+    const avantValidation=[(await observer.load(a)).stock,(await observer.load(b)).stock];
+    assert.deepEqual(avantValidation,[10,0]);
     await live.saveChanges();
     const verify=open();
     const after=[(await verify.load(a)).stock,(await verify.load(b)).stock];
@@ -27,7 +30,7 @@ export async function transaction(){
     const fresh=open();
     const final=[(await fresh.load(a)).stock,(await fresh.load(b)).stock];
     assert.deepEqual(final,after);
-    return {avant:[10,0],apresTransfert:after,apresConflit:final,total:final[0]+final[1],conflit:"écriture concurrente refusée"};
+    return {avant:[10,0],avantValidation,apresTransfert:after,apresConflit:final,total:final[0]+final[1],conflit:"écriture concurrente refusée"};
   }finally{
     try {const cleanup=open();await cleanup.delete(a);await cleanup.delete(b);await cleanup.saveChanges();}
     finally{for(const s of sessions)s.dispose();}

@@ -1,0 +1,29 @@
+{
+  "methode": "Partitionnement applicatif par parité",
+  "observations": [
+    {
+      "numero": 100,
+      "serveur": "A",
+      "lectureLocale": 35,
+      "lectureAutre": null
+    },
+    {
+      "numero": 101,
+      "serveur": "B",
+      "lectureLocale": 36,
+      "lectureAutre": null
+    },
+    {
+      "numero": 102,
+      "serveur": "A",
+      "lectureLocale": 37,
+      "lectureAutre": null
+    },
+    {
+      "numero": 103,
+      "serveur": "B",
+      "lectureLocale": 38,
+      "lectureAutre": null
+    }
+  ]
+}

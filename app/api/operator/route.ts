@@ -2,7 +2,7 @@ import {createHash,timingSafeEqual} from "node:crypto";
 import {transaction} from "../../../scripts/transaction.mjs";
 import {seed} from "../../../lib/seed.mjs";
 import {stats} from "../../../lib/lab.mjs";
-import {edit} from "../../../lib/explorer.mjs";
+import {edit,listDocuments} from "../../../lib/explorer.mjs";
 import {ZodError} from "zod";
 export const runtime="nodejs";
 export async function POST(req:Request){
@@ -12,6 +12,7 @@ export async function POST(req:Request){
  const mode=new URL(req.url).searchParams.get("mode");
  try{
   switch(mode){
+    case "liste":return Response.json(await listDocuments(await req.json()));
     case "document":return Response.json(await edit(await req.json()));
     case "seed":await seed();return Response.json({ok:true});
     case "transaction":return Response.json(await transaction());

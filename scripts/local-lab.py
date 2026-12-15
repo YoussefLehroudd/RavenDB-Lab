@@ -46,6 +46,9 @@ with tempfile.TemporaryDirectory() as folder:
                 raise
             factor=1
             print("Réplication multinœud bloquée par la licence locale.",flush=True)
+            for port in (18880,18882):
+                call(port,"/admin/databases?name=PartitionTP&replicationFactor=1",{"DatabaseName":"PartitionTP"},"PUT")
+            subprocess.run(["node","scripts/partition.mjs"],check=True)
         call(18880,f"/admin/databases?name=RavenDBLab&replicationFactor={factor}",{"DatabaseName":"RavenDBLab"},"PUT")
         env={**os.environ,"RAVENDB_URL":"http://127.0.0.1:18880","RAVENDB_DATABASE":"RavenDBLab"}
         for script in ("seed","seed","indexes","verify"):

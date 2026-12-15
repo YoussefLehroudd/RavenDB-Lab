@@ -13,3 +13,11 @@ Les lectures publiques sont limitées à trois requêtes paramétrées sur LabPr
 
 ## Vérifications
 npm test, npm run build puis npm run check. Les sorties locales réelles se trouvent dans docs/resultats.json. Les résultats enregistrés et les lectures en direct ont des commandes distinctes dans l’interface.
+
+## Atelier et soutenance
+Ouvrir /atelier pour utiliser le jeton LAB_OPERATOR_TOKEN du projet Vercel. Les documents manuels utilisent un préfixe isolé. Lire un document avant de le modifier ou le supprimer. La console publique reste accessible sans compte.
+- Lanceur local reproductible : python scripts/local-lab.py /chemin/RavenDB/Server/Raven.Server
+- Index statiques : node --env-file=.env.local scripts/indexes.mjs
+- Modèle de propagation : node scripts/simulation-distribution.mjs
+- Vérification du navigateur : installer Python Playwright et Chromium, démarrer l’application avec la base de démonstration et le jeton, puis exécuter python tests/browser.py avec le même LAB_OPERATOR_TOKEN. CHROME_EXECUTABLE peut désigner un Chromium déjà installé.
+- Ouvrir docs/REQUIREMENTS.md pour la correspondance avec le plan du professeur. Consulter docs/Scenario_Demonstration.md pour l’ordre de passage et livrables/ pour les documents français.

@@ -13,7 +13,11 @@ with sync_playwright() as pw:
  p.locator('#console .paper').screenshot(path='docs/screenshots/02-rql.png')
  p.goto('http://127.0.0.1:3000/atelier')
  p.get_by_label('Jeton opérateur').fill(os.environ['LAB_OPERATOR_TOKEN'])
+ p.get_by_role('button',name='Rechercher',exact=True).click()
+ p.wait_for_function("document.body.innerText.includes('Aucun document')")
  for label in ['Créer','Lire','Modifier','Lire','Supprimer']:
+  if label=='Modifier':
+   d=json.loads(p.get_by_label('Document JSON').input_value());d['stock']=17;p.get_by_label('Document JSON').fill(json.dumps(d))
   if label=='Supprimer':p.once('dialog',lambda d:d.accept())
   with p.expect_response(lambda r:'/api/operator?' in r.url) as resp:
    p.get_by_role('button',name=label,exact=True).click()
