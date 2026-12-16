@@ -12,3 +12,8 @@ PASSWORD.TXT
 test-results/
 *.tsbuildinfo
 __pycache__/
+
+# Licences nominatives du laboratoire
+license.json
+license-*.json
+licence*.json

@@ -3,7 +3,10 @@ import argparse, json, os, pathlib, subprocess, tempfile, time, urllib.request, 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("server", type=pathlib.Path)
 parser.add_argument("--license-path", type=pathlib.Path)
+parser.add_argument("--evidence", type=pathlib.Path, help="JSON écrit après vérification directe A→B puis B→A")
 args = parser.parse_args()
+if args.evidence and args.evidence.exists():
+    parser.error("Choisir un nouveau chemin de preuve.")
 binary = args.server.resolve()
 client = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def call(port, path, data=None, method=None):
@@ -44,24 +47,27 @@ with tempfile.TemporaryDirectory() as folder:
             detail=json.loads(error.read())
             if error.code != 402 or not detail["Type"].endswith("LicenseLimitException"):
                 raise
+            if args.license_path or args.evidence:
+                raise RuntimeError("La licence active ne permet pas la jonction du second membre (HTTP 402).") from None
             factor=1
             print("Réplication multinœud bloquée par la licence locale.",flush=True)
             for port in (18880,18882):
                 call(port,"/admin/databases?name=PartitionTP&replicationFactor=1",{"DatabaseName":"PartitionTP"},"PUT")
             subprocess.run(["node","scripts/partition.mjs"],check=True)
+        if factor == 2:
+            for _ in range(120):
+                topology=call(18880,"/cluster/topology")["Topology"]
+                if set(topology["Members"]) == {"A","B"}: break
+                time.sleep(.5)
+            else: raise TimeoutError("Second membre en attente : "+str(topology))
         call(18880,f"/admin/databases?name=RavenDBLab&replicationFactor={factor}",{"DatabaseName":"RavenDBLab"},"PUT")
         env={**os.environ,"RAVENDB_URL":"http://127.0.0.1:18880","RAVENDB_DATABASE":"RavenDBLab"}
         for script in ("seed","seed","indexes","verify"):
             subprocess.run(["node",f"scripts/{script}.mjs"],env=env,check=True)
         path="/databases/RavenDBLab/docs?id=lab-products%2Fcarnet"
         if factor==2:
-            for _ in range(80):
-                try:
-                    if call(18882,path)["Results"][0]["price"]==35:break
-                except (OSError,IndexError):pass
-                time.sleep(.25)
-            else:raise AssertionError("Copie sur B non observée")
-            print("Lecture directe du carnet sur B confirmée.")
+            from preuve_replication import verifier
+            verifier(call,args.evidence)
         processes[0].terminate();processes[0].wait(timeout=30)
         start(0)
         assert call(18880,path)["Results"][0]["price"]==35

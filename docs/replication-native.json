@@ -1,0 +1,26 @@
+{
+  "base": "RavenDBLab",
+  "membres": [
+    "A",
+    "B"
+  ],
+  "id": "preuve-g6/078e1b73745c40299a7a43b1a8895df5",
+  "observations": [
+    {
+      "source": "A",
+      "lecture_directe_sur": "B",
+      "revision": 1,
+      "marqueur": "749ea3ad18e54c2facb5bfb26a156bbf",
+      "vecteur": "A:11-6/NJPN5HhkOMXv8N/lchPw, B:11-a0GM5tALPUimeacZrgES2Q",
+      "observation_utc": "2026-12-15T22:38:08.689547+00:00"
+    },
+    {
+      "source": "B",
+      "lecture_directe_sur": "A",
+      "revision": 2,
+      "marqueur": "55c97fada815490b96f48119e5344fb2",
+      "vecteur": "A:11-6/NJPN5HhkOMXv8N/lchPw, B:13-a0GM5tALPUimeacZrgES2Q",
+      "observation_utc": "2026-12-15T22:38:08.709072+00:00"
+    }
+  ]
+}

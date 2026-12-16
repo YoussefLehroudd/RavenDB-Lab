@@ -1,5 +1,5 @@
 # RavenDB Lab
-Projet du Groupe 6 de Génie informatique de l’Université Internationale de Laâyoune. Meryem Laaroussi et Youssef Lehroud étudient le passage d’un document JSON à un transfert de stock atomique.
+Projet du Groupe 6 de Génie informatique de l’Université Internationale de Laâyoune. Youssef Lehroud étudie le passage d’un document JSON à un transfert de stock atomique.
 
 ## Démarrer
 1. Installer Node 22 ou ultérieur et RavenDB 7.2.11. Lancer le serveur en local, lié à la boucle locale. Créer RavenDBLab dans Studio.

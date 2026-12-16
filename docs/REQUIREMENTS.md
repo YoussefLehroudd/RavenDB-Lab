@@ -10,4 +10,8 @@
 |7|Licence, date|AGPLv3, commerciale, MIT client, origines et version stable vérifiée, rapport §7|
 |8|Points forts|Avantages et limites liés au catalogue et au stock, rapport §8|
 |9|À choisir pour|Cas commercial fictif et retour public de Rakuten Kobo, rapport §9|
-|10|Simulation|Installation, seed, RQL, index et ACID exécutés. Distribution applicative vérifiée sur deux serveurs (docs/partitionnement.json). Cluster multinœud bloqué par la licence locale. Modèle pédagogique et protocole de validation fournis.|
+|10|Simulation|Installation, seed, RQL, index et ACID exécutés. Distribution applicative vérifiée sur deux serveurs (docs/partitionnement.json). Réplication native vérifiée A vers B et B vers A, preuves JSON et captures jointes.|
+
+## Révision du 15 décembre 2026
+Réplication native vérifiée dans RavenDBLab entre A et B. La révision 1 écrite sur A a été lue sur B et la révision 2 écrite sur B a été lue sur A. Voir docs/replication-native.json et les captures 05.
+
